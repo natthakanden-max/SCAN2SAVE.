@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCAN2SAVE (แบบประเมินพลัดตกหกล้ม)</title>
+<title>SCAN2SAFE (แบบประเมินพลัดตกหกล้ม)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@ h3{border-bottom:2px dashed var(--bd);padding-bottom:4px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient><linearGradient id="gk" x1="0" x2="1"><stop offset="0" stop-color="#111827"/><stop offset=".5" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></linearGradient><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#7c4a1e"/><stop offset=".5" stop-color="#c58b4e"/><stop offset="1" stop-color="#6b3a14"/></linearGradient></defs></svg>
-<div class="hero"><h1><svg viewBox="0 0 48 48" width="46" height="46" style="vertical-align:middle;margin-right:8px" role="img" aria-label="คนเดิน TUG"><circle cx="28" cy="8" r="5" fill="#0a4a68"/><g stroke="#0a4a68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M26 15 L22 29"/><path d="M22 29 L31 38 L31 45"/><path d="M22 29 L14 38 L9 44"/><path d="M25 18 L17 24 L13 30"/><path d="M25 18 L33 22 L37 18"/></g></svg><span>SCAN2SAVE<small>(แบบประเมินพลัดตกหกล้ม)</small></span></h1><p class="sub">ตอบคำถามง่ายๆ รู้ระดับความเสี่ยง พร้อมคำแนะนำเฉพาะตัว</p><div class="stp" id="steplbl"></div><div class="bar"><div id="prog"></div></div></div>
+<div class="hero"><h1><svg viewBox="0 0 48 48" width="46" height="46" style="vertical-align:middle;margin-right:8px" role="img" aria-label="คนเดิน TUG"><circle cx="28" cy="8" r="5" fill="#0a4a68"/><g stroke="#0a4a68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M26 15 L22 29"/><path d="M22 29 L31 38 L31 45"/><path d="M22 29 L14 38 L9 44"/><path d="M25 18 L17 24 L13 30"/><path d="M25 18 L33 22 L37 18"/></g></svg><span>SCAN2SAFE<small>(แบบประเมินพลัดตกหกล้ม)</small></span></h1><p class="sub">ตอบคำถามง่ายๆ รู้ระดับความเสี่ยง พร้อมคำแนะนำเฉพาะตัว</p><div class="stp" id="steplbl"></div><div class="bar"><div id="prog"></div></div></div>
 <div class="wrap"><div id="app"></div></div>
 <script>
 /* ===== ค่าที่แก้ไขได้ ===== */
@@ -435,7 +435,7 @@ const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
   if(bad.length) hz+=`<h3>${g.n} (พบ ${bad.length} จุดเสี่ยง)</h3>`+bad.map(i=>`<div class="hz"><img class="ph" src="${HZIMG[gi][i]}" alt="${g.q[i]}" style="margin-bottom:6px"><b>ปัญหาที่พบ:</b> ${g.q[i]}<br><b>คำแนะนำ:</b> ${g.t[i]}</div>`).join("");
  });
  app.innerHTML=`<div id="report">
- <div style="text-align:center;margin-bottom:10px"><b style="font-size:24px;color:#0a4a68">SCAN2SAVE</b><br>(แบบประเมินพลัดตกหกล้ม)<br><span style="color:#0a4a68">วันที่ประเมิน ${new Date().toLocaleDateString("th-TH",{year:"numeric",month:"long",day:"numeric"})}</span></div>
+ <div style="text-align:center;margin-bottom:10px"><b style="font-size:24px;color:#0a4a68">SCAN2SAFE</b><br>(แบบประเมินพลัดตกหกล้ม)<br><span style="color:#0a4a68">วันที่ประเมิน ${new Date().toLocaleDateString("th-TH",{year:"numeric",month:"long",day:"numeric"})}</span></div>
  <div class="card"><h2>ผลการประเมิน${S.name?" : "+S.name:""}${S.age?" (อายุ "+S.age+" ปี)":""}</h2>
   <p><span class="badge ${risk}">${label}</span></p><p style="color:var(--mu)">${why}</p>${S.useDev?`<p>ทดสอบโดยใช้: <b>${devName()}</b></p>`:""}
   ${skippedTug?"":tugMeaning}<h3>คำแนะนำตามระดับความเสี่ยง</h3>${li(skippedTug?advSev:adv)}${hpcHtml}</div>
@@ -453,7 +453,7 @@ const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
 }
 
 /* ===== บันทึกผลเป็นรูปภาพ / PDF ===== */
-function fname(ext){return "SCAN2SAVE_"+((S.name||"ผลประเมิน").replace(/[\\\/:*?"<>|\s]+/g,"_"))+"."+ext}
+function fname(ext){return "SCAN2SAFE_"+((S.name||"ผลประเมิน").replace(/[\\\/:*?"<>|\s]+/g,"_"))+"."+ext}
 function dl(url,name){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 async function saveReport(kind){
  const msg=$("svmsg");
